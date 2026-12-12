@@ -40,6 +40,34 @@ Domain Mapping is the process of mapping any arbitrary domain (called an alias) 
 
 Internally, Mercator looks at a request's domain and informs WordPress [what set of tables to use](https://www.youtube.com/watch?t=249&v=3evwb1SiaBY#t=5m42s). User authentication cookies are set for all domains in the network, so a user logs in on one site and is authenticated across all.
 
+## Do I Need Mercator?
+
+WordPress core can serve a multisite site from a custom domain: change the
+site's URL in Network Admin and core routes requests for that domain to the
+site. If each of your sites only ever needs one domain, and your users only
+ever log in on that domain, core alone may be enough and you may not need
+Mercator.
+
+Mercator is for the cases core does not cover:
+
+* **Multiple domains per site.** A site can have several aliases, not just
+  one URL. The site (and wp-admin) stays reachable on its original
+  subdomain/subfolder URL as well as on every active alias, and any alias can
+  be marked as the primary domain. Aliases are managed from the Network
+  Admin site edit screen, and can be activated or deactivated without
+  changing the site's URL — so a domain can be prepared and tested before it
+  goes live, and removed again without making the site unreachable.
+* **Authentication across domains.** Browsers scope cookies to a domain, so
+  with plain core domain mapping a user logged in on one site's domain is not
+  logged in on another site's mapped domain. Mercator handles auth cookies
+  for mapped domains and provides single sign-on, so a user logs in once and
+  is authenticated across the network's domains.
+* **Multiple networks.** Mercator can map domains to sites across multiple
+  networks in a multi-network install, not just within a single network.
+
+If none of those apply — one domain per site, no cross-domain logins, a
+single network — you probably don't need this plugin.
+
 ## Installation
 Mercator must be loaded during sunrise.
 
